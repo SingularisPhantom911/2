@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porte Bosen!!!</title>
+  <style>
+    :root{ --bg:#0b0f1a; --card:#111827; --accent:#ff4757; --text:#fff; }
+    *{box-sizing:border-box}
+    body{margin:0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background:linear-gradient(135deg,#071026 0%, #0b1330 100%); color:var(--text); height:100vh; display:flex; align-items:center; justify-content:center}
+
+    /* modal */
+    .modal-backdrop{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.65); z-index:9999}
+    .modal{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border-radius:16px; padding:32px; width:min(520px,90%); box-shadow:0 8px 32px rgba(2,6,23,0.6); text-align:center; border:1px solid rgba(255,255,255,0.03)}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,71,87,0.12); color:var(--accent); font-weight:700; margin-bottom:12px}
+    h1{font-size:34px; margin:8px 0 6px}
+    p{margin:0 0 18px; opacity:0.9}
+    .big{font-size:48px; font-weight:900; letter-spacing:2px; margin:8px 0}
+
+    .actions{display:flex; gap:12px; justify-content:center; margin-top:14px}
+    button{padding:10px 18px; border-radius:10px; border:0; cursor:pointer; font-weight:700}
+    .primary{background:var(--accent); color:white}
+    .ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,0.06)}
+
+    /* small helper to show again */
+    .show-again{position:fixed; right:18px; bottom:18px; background:rgba(255,255,255,0.04); padding:10px 14px; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,0.03)}
+  </style>
+</head>
+<body>
+
+  <!-- Modal (shown on load) -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="badge">নোট</div>
+      <h1 id="modalTitle">porte bosen!!!</h1>
+      <p class="big">📚 পড়তে বসলেন!!!</p>
+      <div class="actions">
+      </div>
+    </div>
+  </div>
+
+  <button class="show-again" id="showBtn" title="পুনরায় দেখাও">পুনরায় দেখাও</button>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const okBtn = document.getElementById('okBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const showBtn = document.getElementById('showBtn');
+
+    // Show modal on load (already visible by default)
+    window.addEventListener('load', () => {
+      // small entrance animation
+      modal.style.opacity = '0';
+      modal.style.transition = 'opacity 260ms ease';
+      requestAnimationFrame(() => modal.style.opacity = '1');
+    });
+
+    function hideModal(){
+      modal.style.opacity = '0';
+      setTimeout(() => modal.style.display = 'none', 260);
+    }
+
+    okBtn.addEventListener('click', () => {
+      // you can add more behavior here (e.g., start a timer, play sound...)
+      hideModal();
+    });
+    closeBtn.addEventListener('click', hideModal);
+    showBtn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      requestAnimationFrame(() => modal.style.opacity = '1');
+    });
+
+    // Optional: trap focus inside modal for better accessibility
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') hideModal();
+    });
+  </script>
+
+</body>
+</html>
